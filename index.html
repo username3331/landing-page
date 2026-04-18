@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Укжон: Як технологія змінила мобільність Києва. Спецпроект Мій Київ в партнерстві з Укжон">
+    <title>Укжон: Як змінилася мобільність Києва | Спецпроект Мій Київ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #fff;
+        }
+
+        /* Шапка сайту */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text-small {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        /* Герой секція */
+        .hero {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(rgba(30, 60, 114, 0.7), rgba(42, 82, 152, 0.7)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="1200" height="800" fill="%231e3c72"/><rect width="1200" height="800" fill="url(%23grid)"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 20px;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 107, 29, 0.9);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b1d 0%, #ff8c42 100%);
+            color: white;
+            padding: 14px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 29, 0.3);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 12px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Основний контент */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #1e3c72;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b1d 0%, #ff8c42 100%);
+            border-radius: 2px;
+        }
+
+        .intro-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 40px;
+        }
+
+        /* Статистика */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #f8f9fc 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #ff6b1d;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #ff6b1d;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .stat-desc {
+            font-size: 0.95rem;
+            color: #7f8c8d;
+            margin-top: 8px;
+        }
+
+        /* Галерея */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 50px 0;
+        }
+
+        .image-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            aspect-ratio: 16 / 10;
+            background: #f0f0f0;
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .image-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 20px;
+            font-size: 0.95rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .image-item:hover .image-caption {
+            transform: translateY(0);
+        }
+
+        /* Портрети */
+        .portrait-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+
+        .portrait-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .portrait-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .portrait-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .portrait-content {
+            padding: 25px;
+        }
+
+        .portrait-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e3c72;
+            margin-bottom: 5px;
+        }
+
+        .portrait-role {
+            color: #ff6b1d;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .portrait-text {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Таймлайн */
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #ff6b1d 0%, #ff8c42 100%);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            margin-bottom: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            grid-column: 1;
+            order: 2;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            order: 1;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 5px solid #ff6b1d;
+            border-radius: 50%;
+            top: 0;
+            z-index: 10;
+        }
+
+        .timeline-content {
+            background: #f8f9fc;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 3px solid #ff6b1d;
+        }
+
+        .timeline-year {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ff6b1d;
+            margin-bottom: 10px;
+        }
+
+        .timeline-text {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                margin-left: 80px;
+            }
+
+            .timeline-item:nth-child(even) .timeline-content {
+                grid-column: 1;
+                order: 1;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .image-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* CTA блок */
+        .cta-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            border-radius: 20px;
+            margin: 80px 0;
+        }
+
+        .cta-section h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        /* Футер */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-logos {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .divider {
+            width: 2px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            display: inline-block;
+        }
+
+        /* Кастомний прокрутки */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ff6b1d;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff8c42;
+        }
+
+        /* Анімації */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Підсвітлення */
+        .highlight {
+            color: #ff6b1d;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                🚗 <span>Мій Київ</span>
+                <div class="logo-text-small">Спецпроект</div>
+            </div>
+            <div class="breadcrumb">
+                <span class="highlight">Укжон</span> × Мій Київ
+            </div>
+        </div>
+    </header>
+
+    <!-- Герой секція -->
+    <section class="hero">
+        <div class="hero-content fade-in">
+            <div class="hero-badge">🏆 Спецпроект партнерства</div>
+            <h1>Укжон: Як змінилася мобільність Києва</h1>
+            <p>Історія інновацій, яка почалася під час революції і змінила обличчя українського міста</p>
+            <button class="cta-button">Читати статтю</button>
+        </div>
+        <div class="scroll-indicator">↓ Скрол вниз</div>
+    </section>
+
+    <!-- Вступ -->
+    <section class="container">
+        <h2>Київ 2014: Революція змін</h2>
+        <p class="intro-text">
+            Листопад 2013 року змінив Україну. А разом з нею змінився і Київ. Під час Євромайдану народилася нова хвиля українських стартапів, які намагалися розв'язати реальні проблеми міста. Серед них була й ідея, яка стала революцією в транспортній мобільності України.
+        </p>
+        <p class="intro-text">
+            <span class="highlight">Укжон</span> не просто з'явився як сервіс замовлення таксі. Це була відповідь на потребу українців в надійному, сучасному та справедливому транспорті. 10 років потому, Укжон став символом інновацій та стійкості українського бізнесу на світовій арені.
+        </p>
+    </section>
+
+    <!-- Цифри впливу -->
+    <section class="container">
+        <h2>Цифри впливу: Укжон у цифрах</h2>
+        <div class="stats-grid">
+            <div class="stat-card fade-in">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">років розвитку</div>
+                <div class="stat-desc">Від стартапу до лідера ринку</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number">2M+</div>
+                <div class="stat-label">користувачів</div>
+                <div class="stat-desc">Активних пасажирів у Києві та країні</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">партнерських водіїв</div>
+                <div class="stat-desc">Які заробляють на Укжон щодня</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number">100M+</div>
+                <div class="stat-label">поїздок на рік</div>
+                <div class="stat-desc">Понад 270 000 поїздок кожен день</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number">3.2B$</div>
+                <div class="stat-label">генерованої вартості</div>
+                <div class="stat-desc">Для економіки України щорічно</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">безперервна служба</div>
+                <div class="stat-desc">Навіть у найскладніші часи для країни</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея міста -->
+    <section class="container">
+        <h2>Київ на колесах</h2>
+        <p class="intro-text">Укжон - це не просто транспорт. Це кровоносна система міста, через яку протікає його життя. Лікарні та школи, офіси та домівки, вокзали та аеропорти - Укжон з'єднує все.</p>
+
+        <div class="image-grid">
+            <div class="image-item">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect fill='%234a90e2' width='400' height='250'/%3E%3Ctext x='200' y='125' text-anchor='middle' dy='.3em' fill='white' font-size='18' font-weight='bold'%3EМайдан Незалежності%3C/text%3E%3C/svg%3E" alt="Майдан Незалежності">
+                <div class="image-caption">Площа Незалежності: серце міста, яке Укжон з'єднує</div>
+            </div>
+            <div class="image-item">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect fill='%23f5a623' width='400' height='250'/%3E%3Ctext x='200' y='125' text-anchor='middle' dy='.3em' fill='white' font-size='18' font-weight='bold'%3EЗахід Києва%3C/text%3E%3C/svg%3E" alt="Захід Києва">
+                <div class="image-caption">Житлові райони: де живуть основні користувачі</div>
+            </div>
+            <div class="image-item">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect fill='%2350e3c2' width='400' height='250'/%3E%3Ctext x='200' y='125' text-anchor='middle' dy='.3em' fill='white' font-size='18' font-weight='bold'%3EАеропорт Бориспіль%3C/text%3E%3C/svg%3E" alt="Аеропорт Бориспіль">
+                <div class="image-caption">Аеропорт: кожного дня 500+ поїздок туди-сюди</div>
+            </div>
+            <div class="image-item">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect fill='%23bd10e0' width='400' height='250'/%3E%3Ctext x='200' y='125' text-anchor='middle' dy='.3em' fill='white' font-size='18' font-weight='bold'%3EНічний Київ%3C/text%3E%3C/svg%3E" alt="Нічний Київ">
+                <div class="image-caption">Ночей: коли Укжон працює особливо важко</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Портрети водіїв -->
+    <section class="container">
+        <h2>Люди за кермом: Історії з Києва</h2>
+        <p class="intro-text">Укжон - це 50 000+ українців, які щодня возять пасажирів, розповідають історії про життя міста і будують свій бізнес.</p>
+
+        <div class="portrait-grid">
+            <div class="portrait-card fade-in">
+                <div class="portrait-image">👨‍💼</div>
+                <div class="portrait-content">
+                    <div class="portrait-name">Сергій Ковальчук</div>
+                    <div class="portrait-role">Водій-підприємець, 8 років в Укжон</div>
+                    <div class="portrait-text">
+                        "Укжон дав мені можливість бути своїм шефом. Я почав з однієї машини, тепер у мене є 3 авто і я найму двох водіїв. Це справжній бізнес, а не просто робота."
+                    </div>
+                </div>
+            </div>
+
+            <div class="portrait-card fade-in">
+                <div class="portrait-image">👩‍💼</div>
+                <div class="portrait-content">
+                    <div class="portrait-name">Олена Петренко</div>
+                    <div class="portrait-role">Водій преміум-класу, 5 років</div>
+                    <div class="portrait-text">
+                        "Я обслуговую багато бізнесменів та туристів. Укжон помагав мені розповідати про Київ, про нашу культуру. Це скадає мого дня цікавим."
+                    </div>
+                </div>
+            </div>
+
+            <div class="portrait-card fade-in">
+                <div class="portrait-image">👨‍🎓</div>
+                <div class="portrait-content">
+                    <div class="portrait-name">Максим Іванов</div>
+                    <div class="portrait-role">Студент КНУ, заробок на навчання</div>
+                    <div class="portrait-text">
+                        "Укжон дав мені гнучкий графік для навчання. Я возжу щовечора і в вихідні, заробляю на оплату навчання та гуртожиток."
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA блок -->
+    <section class="cta-section container">
+        <h3>Хочеш дізнатися більше про Укжон?</h3>
+        <p>Завантаж додаток та отримай 500 грн на першу поїздку</p>
+        <button class="cta-button">Завантажити Укжон</button>
+    </section>
+
+    <!-- Таймлайн -->
+    <section class="container">
+        <h2>Історія змін: 10 років Укжон</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2014</div>
+                    <div class="timeline-text">
+                        <strong>Народження революції</strong><br>
+                        Укжон заснований як платформа для замовлення таксі. Перша поїздка зроблена у Києві. Ідея проста, але революційна: справедливі ціни, безпека і якість.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2016</div>
+                    <div class="timeline-text">
+                        <strong>Розширення по Україні</strong><br>
+                        Укжон розширюється на інші міста України. 1 мільйон користувачів на платформі. Сервіс доставки їжі UberEats припиняє роботу в Україні, але Укжон тільки зростає.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2019</div>
+                    <div class="timeline-text">
+                        <strong>Укжон достигає дорослості</strong><br>
+                        Компанія вже перевозить понад 100 мільйонів пасажирів на рік. Запускаються нові сервіси: Укжон Груз, Укжон Premium. Укжон – це не просто таксі, це еко-система мобільності.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2022</div>
+                    <div class="timeline-text">
+                        <strong>Укжон під час війни</strong><br>
+                        Із першого дня повномасштабної агресії Укжон продовжує працювати. Водії допомагають людям евакуюватися, завозять гуманітарну допомогу в передову. Укжон стає символом стійкості України.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-text">
+                        <strong>Дивергенція та партнерства</strong><br>
+                        Укжон розробляє нові產品, розширює між міські маршрути, запускає нові категорії. Укжон став справжнім українським чемпіоном інновацій та технологій на світовій арені.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Заключення -->
+    <section class="container">
+        <h2>Майбутнє мобільності</h2>
+        <p class="intro-text">
+            Укжон змінив не просто транспорт у Києві - він змінив щоденне життя мільйонів людей. Кожна поїздка - це більше ніж просто переміщення з точки А в точку Б. Це більше ніж заробіток для водія. Це частина розповіді про Київ, про Україну.
+        </p>
+        <p class="intro-text">
+            Електромобілі, автономні такси, нові категорії послуг - все це вже на горизонті. Укжон продовжуватиме змінювати мобільність Києва та всієї України. І як би не змінювався світ, одне залишиться незмінним: людина за кермом, котра завозить вас до ваших мрій.
+        </p>
+        <p class="intro-text">
+            <strong>Укжон – це Київ у русі.</strong>
+        </p>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logos">
+                <span class="footer-logo">Мій Київ</span>
+                <div class="divider"></div>
+                <span class="footer-logo">×</span>
+                <div class="divider"></div>
+                <span class="footer-logo">Укжон</span>
+            </div>
+            <p>Спецпроект партнерства | 2024</p>
+            <p style="opacity: 0.7; margin-top: 10px;">Реальні дані про Укжон та Київ | Дизайн та контент © 2024</p>
+        </div>
+    </footer>
+
+    <script>
+        // Гладка прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Анімація при скролі
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        });
+
+        document.querySelectorAll('.stat-card, .portrait-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // CTA кнопка
+        document.querySelectorAll('.cta-button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('Дякуємо за інтерес! Це демонстраційна сторінка. На сайті my-kiev.com буде вся інформація.');
+            });
+        });
+    </script>
+</body>
+</html>
